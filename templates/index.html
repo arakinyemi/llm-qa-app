@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Q&A System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>NLP Q&A Web Application</h1>
+        <form method="POST" action="/">
+            <div class="form-group">
+                <label for="question">Ask a question:</label>
+                <input type="text" id="question" name="question" placeholder="Type your question here..." required value="{{ question if question else '' }}">
+            </div>
+            <button type="submit">Ask LLM</button>
+        </form>
+
+        {% if question %}
+        <div class="result-section">
+            <div class="processed-box">
+                <h3>Processed Question:</h3>
+                <p>{{ processed_question }}</p>
+            </div>
+            
+            <div class="answer-box">
+                <h3>LLM Answer:</h3>
+                <p>{{ answer }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
